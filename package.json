@@ -1,0 +1,22 @@
+{
+  "name": "amedzofe-ticketing",
+  "version": "0.1.0",
+  "description": "Ticketing module for Amedzofe Canopy Walkway",
+  "main": "src/app.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/app.js",
+    "generate-keys": "node scripts/generateKeys.js",
+    "migrate": "node scripts/migrate.js",
+    "poll-momo": "node scripts/pollMomoPayments.js",
+    "expire-unpaid-orders": "node scripts/expireUnpaidOrders.js",
+    "reconcile-eod": "node scripts/reconcileEndOfDay.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0",
+    "qrcode": "^1.5.4",
+    "dotenv": "^16.4.5",
+    "pdfkit": "^0.15.0"
+  }
+}

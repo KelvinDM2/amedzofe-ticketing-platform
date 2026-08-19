@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <title>Onepone Forest Adventure -- Ticket Centre</title>
+    <style>
+      @font-face {
+        font-family: "Avenir Next LT Pro";
+        src: url("/assets/fonts/AvenirNextLTPro-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Avenir Next LT Pro";
+        src: url("/assets/fonts/AvenirNextLTPro-Bold.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --font-family:
+          "Avenir Next LT Pro", "Avenir Next", Avenir, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --brand: #1f6f4c;
+        --brand-dark: #143f2b;
+        --accent: #b78a2e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--font-family);
+        color: #1c2b24;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        position: relative;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("/assets/homepage1.jpg");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.8;
+        z-index: 0;
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+          160deg,
+          rgba(20, 45, 32, 0.35),
+          rgba(10, 20, 16, 0.55)
+        );
+        z-index: 0;
+      }
+      .wrap {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 760px;
+        text-align: center;
+      }
+      .brand-mark {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: white;
+        opacity: 0.85;
+        margin-bottom: 10px;
+      }
+      h1 {
+        font-size: 30px;
+        font-weight: 700;
+        color: white;
+        margin: 0 0 8px;
+        letter-spacing: -0.01em;
+        line-height: 1.25;
+      }
+      h1 .line {
+        display: block;
+      }
+      .subtitle {
+        color: rgba(255, 255, 255, 0.85);
+        margin: 0 0 36px;
+        font-size: 15px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      @media (max-width: 620px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+      a.card {
+        display: block;
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 34px 22px;
+        text-decoration: none;
+        box-shadow: 0 12px 30px rgba(10, 20, 16, 0.35);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      a.card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(10, 20, 16, 0.42);
+      }
+      .card .label {
+        display: block;
+        font-size: 19px;
+        font-weight: 700;
+        color: #143f2b;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <span class="brand-mark">Onepone Forest Adventure</span>
+      <h1>
+        <span class="line">Welcome to</span>
+        <span class="line">ONEPONE FOREST ADVENTURE</span>
+        <span class="line">Ticket Centre</span>
+      </h1>
+      <p class="subtitle">Choose which property you're signing in to.</p>
+      <div class="cards">
+        <a class="card" href="/property.html?property=CANOPY_WALKWAY">
+          <span class="label">AMEDZOFE CANOPY WALKWAY</span>
+        </a>
+        <a class="card" href="/property.html?property=ZIPLINE">
+          <span class="label">AMEDZOFE-BIAKPA ZIPLINE</span>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Amedzofe Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-card">
+    <span class="brand-mark" id="login-brand-mark">Onepone Forest Adventure</span>
+    <h1>Admin Sign In</h1>
+    <div class="field">
+      <label for="login-username">Username</label>
+      <input id="login-username" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" autocomplete="current-password">
+    </div>
+    <div id="login-error"></div>
+    <button id="login-button">Log in</button>
+  </div>
+</div>
+
+<div id="main-screen" class="hidden">
+  <nav>
+    <h1 id="nav-title">Admin</h1>
+    <div class="who" id="who-am-i"></div>
+    <button class="nav-item active" data-view="reports-view">Reports</button>
+    <button class="nav-item" data-view="rates-view">Rate Sheet</button>
+    <button class="nav-item" data-view="inventory-view">Inventory</button>
+    <button class="nav-item" data-view="staff-view">Staff Accounts</button>
+    <button class="nav-item" data-view="allow-view">Allow Staff To</button>
+    <button class="nav-item" data-view="submitted-view">Submitted</button>
+    <a href="#" id="logout-link">Log out</a>
+  </nav>
+
+  <main>
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <div id="reports-view" class="view active">
+      <div class="panel">
+        <h2>Reports</h2>
+        <div class="field-row">
+          <select id="report-type">
+            <option value="collections">Daily Collections</option>
+            <option value="staff-sales">Sales by Staff</option>
+            <option value="revenue-share">Revenue Share</option>
+            <option value="manual-momo">Manual MoMo Payments</option>
+          </select>
+          <input id="report-from" type="date">
+          <input id="report-to" type="date">
+          <button id="run-report-button">Run</button>
+          <button class="secondary" id="download-csv-button">Download CSV</button>
+          <button class="secondary" id="download-pdf-button">Download PDF</button>
+        </div>
+      </div>
+      <div class="panel" id="report-output"><p class="muted">Run a report to see results.</p></div>
+    </div>
+
+    <div id="rates-view" class="view">
+      <div class="panel">
+        <h2>Activities</h2>
+        <p class="muted">
+          Entrance Fee (where a property has one) is reserved -- it can't be deleted from this list; see the
+          property-specific rules in <code>orderService.createOrder</code>. Deleting an activity with no ticket
+          sales or bundle references removes it permanently; otherwise it's hidden from future selection but
+          kept for reporting.
+        </p>
+        <div class="table-wrap">
+          <table id="activities-table">
+            <thead><tr><th>Code</th><th>Label</th><th>Pricing Model</th><th>Mandatory?</th><th>Status</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Rate Sheet</h2>
+        <div class="table-wrap"><table id="rates-table"><thead><tr><th>Activity</th><th>Variant</th><th>Nationality</th><th>Category</th><th>Type</th><th>Amount</th><th>Effective From</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>Update a rate</h2>
+        <p class="muted">Closes out the current rate and starts a new one from the effective date -- full history is kept.</p>
+        <div class="field-row">
+          <input id="rate-activity-code" placeholder="Activity code (e.g. ENTRANCE_FEE)">
+          <input id="rate-variant-code" placeholder="Variant code (default DEFAULT)">
+          <input id="rate-nationality-code" placeholder="Nationality (GH / NON_GH)">
+        </div>
+        <div class="field-row">
+          <input id="rate-category-code" placeholder="Category (blank if flat by nationality)">
+          <select id="rate-type-select"><option value="BASE">BASE</option><option value="EXTRA_HOUR">EXTRA_HOUR</option></select>
+          <input id="rate-amount" type="number" step="0.01" placeholder="New amount">
+          <input id="rate-effective-from" type="date">
+        </div>
+        <button id="update-rate-button">Update rate</button>
+      </div>
+      <div class="panel">
+        <h2>Add a new activity</h2>
+        <p class="muted">Always an add-on, never mandatory -- Entrance Fee (where it exists) stays the only required activity for a property unless you change that separately.</p>
+        <div class="field-row">
+          <input id="new-activity-code" placeholder="Code (e.g. TREETOP_CAFE)">
+          <input id="new-activity-label" placeholder="Label (e.g. Treetop Cafe Tasting)">
+          <select id="new-activity-pricing-model">
+            <option value="FLAT_BY_CATEGORY">Priced by nationality &amp; category</option>
+            <option value="FLAT_BY_NATIONALITY">Priced by nationality only</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="inline-label"><input type="checkbox" id="new-activity-requires-slot"> Requires a timed capacity slot</label>
+          <input id="new-activity-effective-from" type="date">
+        </div>
+        <div id="new-activity-rate-grid"></div>
+        <button id="create-activity-button" style="margin-top:10px;">Create activity</button>
+      </div>
+    </div>
+
+    <div id="inventory-view" class="view">
+      <div id="low-stock-banner" class="warn-banner hidden"></div>
+      <div class="panel">
+        <h2>Retail items</h2>
+        <div class="field-row">
+          <label class="inline-label"><input type="checkbox" id="inventory-show-inactive"> Show inactive (deleted) items</label>
+        </div>
+        <div class="table-wrap">
+          <table id="inventory-table">
+            <thead><tr><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Reorder At</th><th>Status</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Restock an item</h2>
+        <div class="field-row">
+          <input id="restock-item-id" placeholder="Item ID">
+          <input id="restock-quantity" type="number" min="1" placeholder="Quantity">
+          <input id="restock-notes" placeholder="Notes (optional)">
+          <button id="restock-button">Restock</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Adjust stock (wastage / correction)</h2>
+        <p class="muted">Positive quantity found extra stock; negative for wastage/breakage/loss. Always logged, unlike Restock which only ever adds.</p>
+        <div class="field-row">
+          <input id="adjust-item-id" placeholder="Item ID">
+          <input id="adjust-quantity" type="number" placeholder="Change qty (e.g. -2)">
+          <input id="adjust-notes" placeholder="Notes">
+          <label class="inline-label"><input type="checkbox" id="adjust-wastage"> Wastage/breakage</label>
+          <button id="adjust-button">Adjust</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 id="item-form-heading">Add a new item</h2>
+        <div class="field-row">
+          <input id="new-item-sku" placeholder="SKU">
+          <input id="new-item-barcode" placeholder="Barcode (optional)">
+          <input id="new-item-name" placeholder="Name">
+          <input id="new-item-category" placeholder="Category code (e.g. DRINK)">
+        </div>
+        <div class="field-row">
+          <input id="new-item-price" type="number" step="0.01" placeholder="Unit price">
+          <input id="new-item-stock" type="number" min="0" placeholder="Initial stock">
+          <input id="new-item-threshold" type="number" min="0" placeholder="Reorder threshold">
+          <button id="create-item-button">Add item</button>
+          <button class="secondary hidden" id="cancel-edit-item-button">Cancel edit</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="staff-view" class="view">
+      <div class="panel">
+        <h2>Staff accounts</h2>
+        <div class="table-wrap"><table id="staff-table"><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Active</th><th>Last Login</th><th></th><th></th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>Create a staff account</h2>
+        <div class="field-row">
+          <input id="new-staff-username" placeholder="Username">
+          <input id="new-staff-password" type="password" placeholder="Temporary password">
+          <input id="new-staff-name" placeholder="Full name">
+          <select id="new-staff-role">
+            <option value="CASHIER">Cashier</option>
+            <option value="SALES">Sales</option>
+            <option value="CHECKER">Checker</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+          <button id="create-staff-button">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="allow-view" class="view">
+      <div class="panel">
+        <h2>Allow the Cashier role to</h2>
+        <p class="muted">
+          These toggles apply to the whole Cashier role (every cashier account), not one individual --
+          the permission system here is role-based, so this is the natural level of control. If you need
+          some cashiers to have different capabilities than others, create a separate role for them
+          (Sales and Checker already work this way) rather than special-casing one account.
+        </p>
+        <div id="allow-toggles-cashier"></div>
+      </div>
+      <div class="panel">
+        <h2>Allow the Sales role to</h2>
+        <p class="muted">Same role-wide toggle, for the Sales role -- Sales staff take payment too.</p>
+        <div id="allow-toggles-sales"></div>
+      </div>
+    </div>
+
+    <div id="submitted-view" class="view">
+      <div class="panel">
+        <h2>Finish for the Day submissions</h2>
+        <div class="field-row">
+          <input id="submitted-from" type="date">
+          <input id="submitted-to" type="date">
+          <button id="run-submitted-button">Filter</button>
+        </div>
+        <div id="submitted-mismatch-banner" class="warn-banner hidden"></div>
+        <div class="table-wrap">
+          <table id="submitted-table">
+            <thead><tr><th>Staff</th><th>Role</th><th>Date</th><th>Expected Cash</th><th>Counted Cash</th><th>Variance</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel hidden" id="submitted-detail-panel">
+        <h2>Submission detail</h2>
+        <div id="submitted-detail-body"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

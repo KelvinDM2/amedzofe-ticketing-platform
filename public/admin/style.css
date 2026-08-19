@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Fonts -- Avenir Next LT Pro is a licensed commercial font (Monotype), not
+   bundled here. These @font-face rules point at expected file paths under
+   /assets/fonts/; if those files don't exist the browser just silently
+   fails each @font-face (one harmless 404 per file, no visible error) and
+   the stack below falls through to system Avenir Next (macOS ships it) or
+   plain sans-serif elsewhere. Drop the two files at the paths below and the
+   real typeface activates everywhere with no further CSS changes needed.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Avenir Next LT Pro';
+  src: url('/assets/fonts/AvenirNextLTPro-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Avenir Next LT Pro';
+  src: url('/assets/fonts/AvenirNextLTPro-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-family: 'Avenir Next LT Pro', 'Avenir Next', Avenir, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --bg: #f6f5f0;
+  --panel: #ffffff;
+  --ink: #1c2b24;
+  --muted: #66766e;
+  --line: #e3e2da;
+
+  --brand: #1f6f4c;
+  --brand-dark: #143f2b;
+  --brand-light: #e9f3ec;
+  --accent: #b78a2e;
+  --accent-light: #f6ecd8;
+
+  --danger: #ad2b1e;
+  --danger-bg: #fbe6e3;
+  --warn: #93650a;
+  --warn-bg: #fbedd3;
+  --ok-bg: #dff1e5;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow-sm: 0 1px 2px rgba(20, 30, 25, 0.06);
+  --shadow-md: 0 4px 10px rgba(20, 30, 25, 0.06), 0 12px 28px rgba(20, 30, 25, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-family); font-weight: 700; letter-spacing: -0.01em; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  background: var(--brand);
+  color: white;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+}
+button:hover { background: var(--brand-dark); box-shadow: var(--shadow-md); }
+button:active { transform: translateY(1px); }
+button.secondary { background: var(--brand-light); color: var(--brand-dark); box-shadow: none; }
+button.secondary:hover { background: #ddebe1; }
+button.danger { background: var(--danger); }
+
+input, select {
+  font: inherit;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: white;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-light);
+}
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+tbody tr:hover { background: var(--brand-light); }
+
+/* --- Login screen -------------------------------------------------------- */
+
+#login-screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+#login-screen::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/assets/login-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+  z-index: 0;
+}
+#login-screen::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(20, 45, 32, 0.35), rgba(10, 20, 16, 0.55));
+  z-index: 0;
+}
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  padding: 36px 32px;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(10, 20, 16, 0.35);
+}
+.login-card .brand-mark {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 6px;
+}
+.login-card h1 { font-size: 22px; margin: 0 0 24px; color: var(--brand-dark); }
+.login-card .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.login-card .field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.login-card button { width: 100%; padding: 14px; font-size: 15px; margin-top: 6px; }
+#login-error { color: var(--danger); font-size: 13px; min-height: 18px; font-weight: 600; }
+
+/* --- App shell ------------------------------------------------------------ */
+
+#main-screen { display: flex; min-height: 100vh; }
+nav {
+  width: 220px; background: var(--brand-dark); color: white; padding: 24px 0; flex-shrink: 0;
+}
+nav h1 {
+  font-size: 15px; padding: 0 22px 20px; margin: 0 0 8px; letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+nav .who { font-size: 12px; opacity: 0.7; padding: 0 22px 18px; }
+nav button.nav-item {
+  display: block; width: 100%; text-align: left; background: none; border-radius: 0;
+  padding: 13px 22px; color: rgba(255,255,255,0.85); font-weight: 600; box-shadow: none;
+  border-left: 3px solid transparent;
+}
+nav button.nav-item:hover { background: rgba(255,255,255,0.08); color: white; }
+nav button.nav-item.active { background: rgba(255,255,255,0.12); color: white; border-left-color: var(--accent); }
+nav a { color: rgba(255,255,255,0.7); display: block; padding: 14px 22px; text-decoration: none; font-size: 13px; margin-top: 12px; }
+nav a:hover { color: white; }
+
+main { flex: 1; padding: 28px 32px; max-width: 1040px; }
+.view { display: none; }
+.view.active { display: block; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+.panel h2 {
+  font-size: 13px; margin: 0 0 14px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--brand); font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.field-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
+.field-row > * { flex: 1; min-width: 130px; }
+
+.cart-line { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.cart-line:last-child { border-bottom: none; }
+.cart-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; padding-top: 12px; margin-top: 6px; border-top: 2px solid var(--brand-light); color: var(--brand-dark); }
+
+.status-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+.status-true, .status-ADMIN { background: var(--ok-bg); color: var(--brand-dark); }
+.status-false, .status-CASHIER { background: var(--brand-light); color: var(--ink); }
+.status-matched { background: var(--ok-bg); color: var(--brand-dark); }
+.status-discrepancy { background: var(--warn-bg); color: var(--warn); }
+.warn-banner { background: var(--warn-bg); color: var(--warn); padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+.error-banner { background: var(--danger-bg); color: var(--danger); padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+.muted { color: var(--muted); font-size: 13px; }
+.hidden { display: none !important; }
+
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 4px; border-bottom: 1px solid var(--line);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-row .toggle-label { font-weight: 600; }
+.toggle-row .toggle-desc { display: block; font-weight: 400; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch .slider {
+  position: absolute; cursor: pointer; inset: 0; background: var(--line); border-radius: 999px; transition: background 0.15s ease;
+}
+.switch .slider::before {
+  content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+  background: white; border-radius: 50%; transition: transform 0.15s ease; box-shadow: var(--shadow-sm);
+}
+.switch input:checked + .slider { background: var(--brand); }
+.switch input:checked + .slider::before { transform: translateX(20px); }

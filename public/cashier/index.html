@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Amedzofe Staff Console</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-card">
+    <span class="brand-mark" id="login-brand-mark">Onepone Forest Adventure</span>
+    <h1 id="login-heading">Cashier Sign In</h1>
+    <div class="field">
+      <label for="login-username">Username</label>
+      <input id="login-username" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" autocomplete="current-password">
+    </div>
+    <div id="login-error"></div>
+    <button id="login-button">Log in</button>
+  </div>
+</div>
+
+<div id="main-screen" class="hidden">
+  <header>
+    <h1 id="header-title">Staff Console</h1>
+    <div>
+      <span class="who" id="who-am-i"></span>
+      &nbsp;&middot;&nbsp;
+      <a href="#" id="logout-link">Log out</a>
+    </div>
+  </header>
+
+  <div id="error-banner" class="error-banner hidden"></div>
+
+  <!-- Tabs shown are entirely permission-driven (see app.js applyPermissions)
+       -- a Checker sees only Scan/Redeem, a Sales account only Sell (with
+       just its Retail panel inside), plus Inventory too if admin has granted
+       retail:manage. -->
+  <div class="tab-bar" id="tab-bar">
+    <button class="tab-button" data-tab="tab-sell">Sell</button>
+    <button class="tab-button" data-tab="tab-inventory">Inventory</button>
+    <button class="tab-button" data-tab="tab-scan">Scan / Redeem</button>
+    <button class="tab-button" data-tab="tab-shift">Finish for the Day</button>
+  </div>
+
+  <div id="tab-sell" class="tab-panel">
+    <div id="builder-view" class="grid">
+      <div>
+        <div class="panel" id="visitor-panel">
+          <h2>Add a visitor</h2>
+          <div class="field-row">
+            <select id="visitor-nationality"></select>
+            <select id="visitor-category"></select>
+            <input id="visitor-visit-date" type="date">
+            <input id="visitor-name" placeholder="Name (optional)">
+          </div>
+          <div class="field-row">
+            <label class="inline-label" for="visitor-count">Number of visitors with this profile</label>
+            <input id="visitor-count" type="number" min="1" value="1" style="max-width:100px">
+          </div>
+
+          <p class="muted" id="entrance-fee-note">Entrance Fee is added automatically -- every visitor must have it.</p>
+          <div class="field-row">
+            <select id="activity-select"></select>
+            <select id="variant-select" class="hidden"></select>
+            <input id="extra-hours" type="number" min="0" placeholder="Extra hours" class="hidden" style="max-width:120px">
+            <select id="activity-discount-select" class="hidden">
+              <option value="0">No discount</option>
+              <option value="5">5% off</option>
+              <option value="10">10% off</option>
+              <option value="15">15% off</option>
+              <option value="20">20% off</option>
+            </select>
+            <button class="secondary" id="add-activity-button">+ Add activity</button>
+          </div>
+          <ul class="pending-activities" id="pending-activities-list"></ul>
+
+          <button id="add-visitor-button">Add visitor(s) to cart</button>
+        </div>
+
+        <div class="panel" id="retail-panel">
+          <h2>Retail items</h2>
+          <div class="field-row">
+            <input id="retail-search" placeholder="Filter by name or SKU...">
+          </div>
+          <div class="retail-tiles" id="retail-tiles"><p class="muted">Loading items...</p></div>
+        </div>
+
+        <div class="panel" id="combo-panel">
+          <h2>Combos</h2>
+          <div class="bundle-tiles" id="bundle-tiles"></div>
+          <p class="muted">If a combo includes a ticket, pick which visitor below it's for before adding.</p>
+          <select id="bundle-visitor-select"></select>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>Cart</h2>
+          <div id="cart-lines"></div>
+          <div class="cart-total"><span>Total</span><span id="cart-total-amount">GHS 0.00</span></div>
+          <button id="create-order-button" style="width:100%;margin-top:12px;">Create order</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="checkout-view" class="grid hidden">
+      <div>
+        <div class="panel">
+          <h2>Order <span id="checkout-order-number"></span></h2>
+          <p>Status: <span class="status-pill" id="checkout-status"></span></p>
+          <div id="checkout-lines"></div>
+          <div class="cart-total"><span>Total</span><span id="checkout-total"></span></div>
+          <div class="tax-note hidden" id="checkout-tax-note">
+            <div>NHIL 2.5%</div>
+            <div>Getfund 2.5%</div>
+            <div>VAT 15%</div>
+          </div>
+          <p class="muted" id="checkout-balance"></p>
+        </div>
+
+        <div class="panel" id="payment-panel">
+          <h2>Take payment</h2>
+          <div class="field-row">
+            <select id="payment-method">
+              <option value="CASH">Cash</option>
+              <option value="CARD">Card</option>
+              <option value="MOMO">MTN MoMo</option>
+            </select>
+            <input id="payment-amount" type="number" step="0.01" min="0" placeholder="Amount">
+          </div>
+          <div class="field-row hidden" id="momo-mode-row">
+            <select id="momo-mode">
+              <option value="MANUAL">Charged on the MoMo device -- enter transaction ID</option>
+              <option value="REQUEST">Send request to pay (MTN API)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <input id="payment-msisdn" placeholder="Payer MoMo number" class="hidden">
+            <input id="payment-momo-txn" placeholder="MoMo transaction ID (from the MoMo device/statement)" class="hidden">
+            <input id="payment-external-ref" placeholder="Card approval code" class="hidden">
+          </div>
+          <button id="add-payment-button">Add payment</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel" id="tickets-panel">
+          <h2>Tickets</h2>
+          <div id="tickets-list"><p class="muted">Tickets appear here once the order is fully paid.</p></div>
+        </div>
+        <button class="secondary" id="print-receipt-button" style="width:100%;margin-bottom:8px;" disabled>Print receipt</button>
+        <button class="secondary" id="new-sale-button" style="width:100%;">Start new sale</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Only shown to an account granted retail:manage (see app.js applyPermissions
+       and admin's "Allow Staff To" -> "Allow the Sales role to" -> Inventory
+       Management toggle) -- everyone with just retail:view still only sees the
+       Retail items picker under Sell, not this tab. -->
+  <div id="tab-inventory" class="tab-panel">
+    <div id="inv-low-stock-banner" class="warn-banner hidden"></div>
+    <div class="panel">
+      <h2>Retail items</h2>
+      <div class="field-row">
+        <label class="inline-label"><input type="checkbox" id="inv-show-inactive"> Show inactive (deleted) items</label>
+      </div>
+      <div class="table-wrap">
+        <table id="inv-items-table">
+          <thead><tr><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Reorder At</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Restock an item</h2>
+      <div class="field-row">
+        <input id="inv-restock-item-id" placeholder="Item ID">
+        <input id="inv-restock-quantity" type="number" min="1" placeholder="Quantity">
+        <input id="inv-restock-notes" placeholder="Notes (optional)">
+        <button id="inv-restock-button">Restock</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Adjust stock (wastage / correction)</h2>
+      <p class="muted">Positive quantity found extra stock; negative for wastage/breakage/loss.</p>
+      <div class="field-row">
+        <input id="inv-adjust-item-id" placeholder="Item ID">
+        <input id="inv-adjust-quantity" type="number" placeholder="Change qty (e.g. -2)">
+        <input id="inv-adjust-notes" placeholder="Notes">
+        <label class="inline-label"><input type="checkbox" id="inv-adjust-wastage"> Wastage/breakage</label>
+        <button id="inv-adjust-button">Adjust</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 id="inv-item-form-heading">Add a new item</h2>
+      <div class="field-row">
+        <input id="inv-new-item-sku" placeholder="SKU">
+        <input id="inv-new-item-barcode" placeholder="Barcode (optional)">
+        <input id="inv-new-item-name" placeholder="Name">
+        <input id="inv-new-item-category" placeholder="Category code (e.g. DRINK)">
+      </div>
+      <div class="field-row">
+        <input id="inv-new-item-price" type="number" step="0.01" placeholder="Unit price">
+        <input id="inv-new-item-stock" type="number" min="0" placeholder="Initial stock">
+        <input id="inv-new-item-threshold" type="number" min="0" placeholder="Reorder threshold">
+        <button id="inv-create-item-button">Add item</button>
+        <button class="secondary hidden" id="inv-cancel-edit-item-button">Cancel edit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-scan" class="tab-panel">
+    <div class="panel">
+      <h2>Scan / redeem</h2>
+      <p class="muted">Uses this till's own scanning-device token (set once), separate from your staff login.</p>
+      <div id="scan-denied" class="warn-banner hidden">You don't have permission to use the scanner. Ask an admin to enable it under Allow Staff To.</div>
+      <div id="scan-controls">
+        <div class="field-row">
+          <input id="scan-device-token" placeholder="Device bearer token">
+          <button class="secondary" id="save-device-token-button">Save</button>
+        </div>
+        <div class="field-row">
+          <input id="scan-qr-token" placeholder="QR token (paste/scan)">
+          <input id="scan-activity-code" placeholder="Activity code, e.g. ENTRANCE_FEE">
+          <button id="scan-button">Scan</button>
+        </div>
+        <p id="scan-result"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-shift" class="tab-panel">
+    <div class="panel">
+      <h2>Finish for the Day</h2>
+      <p class="muted">Your own collections today -- not a whole-day, all-cashiers total (admin reporting covers that).</p>
+      <div id="shift-summary"></div>
+    </div>
+    <div class="panel">
+      <h2>Count your cash drawer</h2>
+      <div class="field-row">
+        <input id="shift-counted-cash" type="number" step="0.01" min="0" placeholder="Cash counted">
+        <input id="shift-notes" placeholder="Notes (optional)">
+      </div>
+      <div id="shift-mismatch-banner" class="warn-banner hidden"></div>
+      <div class="field-row hidden" id="shift-acknowledge-row">
+        <label class="inline-label"><input type="checkbox" id="shift-acknowledge-checkbox"> I've recounted and this is correct -- submit anyway and flag it for admin review</label>
+      </div>
+      <button id="shift-submit-button">Submit</button>
+    </div>
+  </div>
+
+  <!-- Hidden on screen; shown only for window.print() via the @media print
+       rule in style.css, which hides everything else on the page. -->
+  <div id="print-receipt"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

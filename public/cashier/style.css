@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Fonts -- Avenir Next LT Pro is a licensed commercial font (Monotype), not
+   bundled here. These @font-face rules point at expected file paths under
+   /assets/fonts/; if those files don't exist the browser just silently
+   fails each @font-face (one harmless 404 per file, no visible error) and
+   the stack below falls through to system Avenir Next (macOS ships it) or
+   plain sans-serif elsewhere. Drop the two files at the paths below and the
+   real typeface activates everywhere with no further CSS changes needed.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Avenir Next LT Pro';
+  src: url('/assets/fonts/AvenirNextLTPro-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Avenir Next LT Pro';
+  src: url('/assets/fonts/AvenirNextLTPro-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-family: 'Avenir Next LT Pro', 'Avenir Next', Avenir, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --bg: #f6f5f0;
+  --panel: #ffffff;
+  --ink: #1c2b24;
+  --muted: #66766e;
+  --line: #e3e2da;
+
+  --brand: #1f6f4c;
+  --brand-dark: #143f2b;
+  --brand-light: #e9f3ec;
+  --accent: #b78a2e;
+  --accent-light: #f6ecd8;
+
+  --danger: #ad2b1e;
+  --danger-bg: #fbe6e3;
+  --warn: #93650a;
+  --warn-bg: #fbedd3;
+  --ok-bg: #dff1e5;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow-sm: 0 1px 2px rgba(20, 30, 25, 0.06);
+  --shadow-md: 0 4px 10px rgba(20, 30, 25, 0.06), 0 12px 28px rgba(20, 30, 25, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-family); font-weight: 700; letter-spacing: -0.01em; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 18px;
+  background: var(--brand);
+  color: white;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+}
+button:hover { background: var(--brand-dark); box-shadow: var(--shadow-md); }
+button:active { transform: translateY(1px); }
+button.secondary { background: var(--brand-light); color: var(--brand-dark); box-shadow: none; }
+button.secondary:hover { background: #ddebe1; }
+button.danger { background: var(--danger); }
+button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; transform: none; }
+
+input, select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: white;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-light);
+}
+
+/* --- Login screen -------------------------------------------------------- */
+
+#login-screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+#login-screen::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/assets/login-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+  z-index: 0;
+}
+#login-screen::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(20, 45, 32, 0.35), rgba(10, 20, 16, 0.55));
+  z-index: 0;
+}
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  padding: 36px 32px;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(10, 20, 16, 0.35);
+}
+.login-card .brand-mark {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 6px;
+}
+.login-card h1 { font-size: 22px; margin: 0 0 24px; color: var(--brand-dark); }
+.login-card .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.login-card .field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.login-card button { width: 100%; padding: 14px; font-size: 15px; margin-top: 6px; }
+#login-error { color: var(--danger); font-size: 13px; min-height: 18px; font-weight: 600; }
+
+/* --- Main app shell ------------------------------------------------------- */
+
+#main-screen { max-width: 1120px; margin: 0 auto; padding: 0 16px 32px; }
+
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px; margin: 0 -16px 24px; background: var(--brand-dark); color: white;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+header h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+header .who { color: rgba(255, 255, 255, 0.75); font-size: 13px; }
+header a { color: rgba(255, 255, 255, 0.85); text-decoration: none; font-weight: 600; }
+header a:hover { color: white; text-decoration: underline; }
+
+.tab-bar { display: flex; gap: 6px; margin-bottom: 20px; border-bottom: 2px solid var(--line); }
+.tab-button {
+  background: none; color: var(--muted); box-shadow: none; border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  padding: 10px 18px; border-bottom: 2px solid transparent; margin-bottom: -2px;
+}
+.tab-button:hover { background: var(--brand-light); color: var(--brand-dark); }
+.tab-button.active { color: var(--brand-dark); border-bottom-color: var(--brand); background: none; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.inline-label { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+#shift-acknowledge-row .inline-label { flex: 1 1 100%; font-weight: 400; }
+
+.warn-banner { background: var(--warn-bg); color: var(--warn); padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+
+.grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
+}
+.panel h2 {
+  font-size: 13px; margin: 0 0 14px; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--brand); font-weight: 700;
+  padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+
+.field-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.field-row > * { flex: 1; min-width: 130px; }
+
+.pending-activities { list-style: none; padding: 0; margin: 10px 0; }
+.pending-activities li {
+  display: flex; justify-content: space-between; padding: 8px 10px;
+  background: var(--brand-light); border-radius: var(--radius-sm); margin-bottom: 4px; font-size: 14px;
+}
+.pending-activities a { color: var(--danger); font-weight: 600; text-decoration: none; }
+
+.cart-line { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.cart-line:last-child { border-bottom: none; }
+.cart-line .amount { font-variant-numeric: tabular-nums; font-weight: 600; }
+.cart-total {
+  display: flex; justify-content: space-between; font-size: 19px; font-weight: 700;
+  padding-top: 14px; margin-top: 8px; border-top: 2px solid var(--brand-light); color: var(--brand-dark);
+}
+
+.bundle-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.bundle-tile { background: var(--accent-light); border: 1px solid var(--accent); color: #6b5019; box-shadow: none; }
+.bundle-tile:hover { background: #f0e0bd; }
+
+.search-results { list-style: none; padding: 0; margin: 8px 0 0; max-height: 220px; overflow-y: auto; }
+.search-results li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 4px; border-bottom: 1px solid var(--line); font-size: 14px;
+}
+
+/* --- Retail item tiles (visible by default, no search required) --------- */
+
+.retail-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.retail-tile {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  background: var(--brand-light);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.retail-tile.out-of-stock { opacity: 0.55; }
+.retail-tile-name { font-weight: 700; font-size: 14px; color: var(--brand-dark); }
+.retail-tile-meta { font-size: 11px; }
+.retail-tile-price { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.retail-tile-add { display: flex; gap: 6px; margin-top: 4px; }
+.retail-tile-add .retail-qty-input { width: 52px; min-width: 0; padding: 8px; }
+.retail-tile-add button { flex: 1; padding: 8px 6px; font-size: 13px; }
+
+/* --- Tax disclosure rows (retail-only receipts) -------------------------- */
+.tax-note { color: var(--muted); font-size: 12px; font-style: italic; margin: 4px 0; }
+.tax-note div { padding: 1px 0; }
+
+.status-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+.status-UNPAID, .status-PENDING { background: var(--warn-bg); color: var(--warn); }
+.status-PARTIALLY_PAID { background: var(--warn-bg); color: var(--warn); }
+.status-PAID, .status-ISSUED, .status-ACCEPTED { background: var(--ok-bg); color: var(--brand-dark); }
+.status-PARTIALLY_ACCEPTED { background: var(--warn-bg); color: var(--warn); }
+.status-CANCELLED, .status-VOID, .status-FAILED, .status-REJECTED_ALREADY_REDEEMED, .status-REJECTED_INVALID, .status-REFUNDED { background: var(--danger-bg); color: var(--danger); }
+.status-true { background: var(--ok-bg); color: var(--brand-dark); }
+.status-false { background: var(--warn-bg); color: var(--warn); }
+
+.ticket-card { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; text-align: center; margin-bottom: 10px; background: var(--brand-light); }
+.ticket-card img { width: 160px; height: 160px; border-radius: 6px; background: white; padding: 6px; box-shadow: var(--shadow-sm); }
+
+.error-banner { background: var(--danger-bg); color: var(--danger); padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+.muted { color: var(--muted); font-size: 13px; }
+.hidden { display: none !important; }
+
+/* --- Receipt printing --------------------------------------------------
+   #print-receipt is built and shown only at print time (see app.js
+   renderPrintReceipt). Default width targets 80mm thermal paper -- change
+   both this and the @page rule below to 58mm if your printer uses that
+   narrower roll. This prints via the printer's own OS driver through the
+   normal browser print dialog; no new dependency. For silent/driverless
+   ESC/POS printing instead, point the browser at a local bridge like QZ Tray
+   and adapt this template into raw print commands. */
+#print-receipt {
+  display: none;
+  width: 80mm;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: black;
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #print-receipt, #print-receipt * { visibility: visible; }
+  #print-receipt {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
+
+@page {
+  size: 80mm auto;
+  margin: 3mm;
+}
+
+.receipt-header { text-align: center; margin-bottom: 8px; }
+.receipt-title { font-weight: bold; font-size: 14px; }
+.receipt-divider { border-top: 1px dashed #000; margin: 6px 0; }
+.receipt-line { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.receipt-total { font-weight: bold; font-size: 13px; }
+.receipt-tax-note { font-size: 10px; font-style: italic; justify-content: flex-start; }
+.receipt-ticket { text-align: center; margin: 8px 0; }
+.receipt-ticket img { width: 120px; height: 120px; }
+.receipt-footer { text-align: center; margin-top: 10px; font-size: 11px; }
+
+/* Consolidated Description/Qty/Price/Total table -- see app.js
+   buildConsolidatedLines / renderPrintReceipt. */
+.receipt-line-4col {
+  display: grid;
+  grid-template-columns: 1fr 24px 44px 50px;
+  gap: 4px;
+  padding: 2px 0;
+}
+.receipt-line-4col span:nth-child(2),
+.receipt-line-4col span:nth-child(3),
+.receipt-line-4col span:nth-child(4) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.receipt-line-head { font-weight: bold; border-bottom: 1px solid #000; padding-bottom: 3px; }
